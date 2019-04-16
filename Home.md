@@ -1,0 +1,9 @@
+# Welcome to the Zerinho6-Beta wiki!
+
+Here I'll teach you how many things on zerinho6 bot works and how to do so.
+
+If you still have any problems after reading some section, you can contact me on Discord(Zerinho6 Bot#0891) or via e-mail.
+
+* How does it work?
+* Creating a command.
+* Translating.
