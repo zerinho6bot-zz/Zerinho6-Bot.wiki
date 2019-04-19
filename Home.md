@@ -6,4 +6,4 @@ If you still have any problems after reading some section, you can contact me on
 
 * [How does it work?](https://github.com/zerinho6/Zerinho6-Beta/wiki/How-does-it-work%3F)
 * [Creating a command.](https://github.com/zerinho6/Zerinho6-Beta/wiki/Creating-a-command.)
-* Translating.
+* [Translating.](https://github.com/zerinho6/Zerinho6-Beta/wiki/Translating.)
