@@ -32,7 +32,7 @@ On ``command_needs.json`` inside ``local_storage`` folder you can create a new k
 * userNeed: "permission" 
 * needMention: boolean
 * needArg: boolean
-* onlyowner: boolean
+* onlyOwner: boolean
 * needAttch: boolean
 
 Use example:
