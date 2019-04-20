@@ -44,3 +44,14 @@ Use example:
 		}
 	}
 ```
+
+## Given parameters from run function
+
+For now you have those parameters: ``(bot, message, args, t, zSend, zEmbed)``
+
+* bot being the client instance
+* message being the message object
+* args being a message splited for every space
+* t being the function to get the translated string, you can learn how to use it [here](https://github.com/zerinho6/Zerinho6-Beta/wiki/Getting-translated-string.).
+* zSend being a function that starts typing on the channel, sends the message and stop typing, **it doesn't return the message, it's a void function.**
+* zEmbed being a already defined with default values embed.
