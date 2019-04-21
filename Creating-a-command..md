@@ -47,7 +47,7 @@ Use example:
 
 ## Given parameters from run function
 
-For now you have those parameters: ``(bot, message, args, t, zSend, zEmbed)``
+For now you have those parameters: ``({bot, message, args, t, zSend, zEmbed})``
 
 * bot being the client instance
 * message being the message object
