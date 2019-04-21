@@ -40,15 +40,15 @@ Now things start to get informations all over the place, ``guildLanguage`` is ex
 We define the language that'll be used for the command on ``setT``, we check if the guild have a different language, if not we use the default language, on ``t`` we get the function that will return our strings-by-path, then we check the permissions of the command on ``commandUtils`` and finally set the user cooldown ``from messageUtils`` because there's always a 32903IQ guy doing funny things.
 
 ```JavaScript
-	if (userCD.length > 0) {
-		if (userCD.length > 3) {
+	if (userCD > 0) {
+		if (userCD === 4) {
 			message.reply(`${t("utils:cooldownWarning")} ${process.env.COOLDOWN/1000} ${t("utils:seconds")}`);
 		}
 		return;
 	}
 ```
 
-To give more context, userCD will return a string with a length of 0 if there's no CD applied, if the user is on CD it'll return a string with a length of 4, meaning that it should warn the user to wait, after warning the bot will apply a different CD to the user, the warning CD, if the user tries to use the command again, userCD will return a string with a length of 3 making it do a return to nothing.
+To give more context, userCD will return 0 if there's no CD applied, if the user is on CD it'll return 4, meaning that it should warn the user to wait, after warning the bot will apply a different CD to the user, the warning CD, if the user tries to use the command again, userCD will return 3 making it do a return to nothing.
 
 ```JavaScript
 	if (!permissionStr.length > 0) {
