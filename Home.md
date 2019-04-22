@@ -7,5 +7,12 @@ If you still have any problems after reading some section, you can contact me on
 
 * [How does it work?](https://github.com/zerinho6/Zerinho6-Beta/wiki/How-does-it-work%3F)
 * [Creating a command.](https://github.com/zerinho6/Zerinho6-Beta/wiki/Creating-a-command.)
+  * [Create a js file on commands folder](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Creating-a-command.#create-a-js-file-on-commands-folder)
+  * [Put the name of the command as a key on requires.js](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Creating-a-command.#put-the-name-of-the-command-as-a-key-on-requiresjs)
+  * [Do the command need a permission? Or a mention?](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Creating-a-command.#do-the-command-need-a-permission-or-a-mention)
+  * [Given parameters from run function](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Creating-a-command.#given-parameters-from-run-function)
+  * [Creating a help to your command](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Creating-a-command.#creating-a-help-to-your-command)
 * [Translating.](https://github.com/zerinho6/Zerinho6-Beta/wiki/Translating.)
+  * [Create a key with the language code on index.js with the value being the path to the file](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Translating.#create-a-key-with-the-language-code-on-indexjs-with-the-value-being-the-path-to-the-file)
+  * [Create a .json file with the language code](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Translating.#create-a-json-file-with-the-language-code)
 * [Getting translated string.](https://github.com/zerinho6/Zerinho6-Beta/wiki/Getting-translated-string.)
