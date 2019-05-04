@@ -30,10 +30,15 @@ module.exports = {
 On ``command_needs.json`` inside ``local_storage`` folder you can create a new key with the name of the command, then inside it put a key with the name of "options" and inside of it you can put the follow options:
 
 * userNeed: "permission" 
-* needMention: boolean
-* needArg: boolean
+* needMention: boolean or number
+* needArg: boolean or number
 * onlyOwner: boolean
-* needAttch: boolean
+* needAttch: boolean or number
+* guildOwner: boolean
+* specificRole: string"ID" or string"Number"
+* specificChannel: Array of string"ID" or string"ID"
+* specificGuild: Array of string"ID" or string"ID"
+* specificAuthor: Array of string"ID" or string"ID"
 
 Use example:
 
@@ -115,3 +120,74 @@ And what's inside of the red box, you can put **as a key** inside ``argumentOpti
 The help command WON'T put directly what's on the key, it'll search for what that key was translated by inside of the ``help`` key.
 
 If you want to make another key to use, you'll need to translated that key for help in all language files.
+
+## Defining who can see the command
+
+[9677c09](https://github.com/zerinho6bot/Zerinho6-Bot/commit/a0d3b00028a6f1623b233d8efb27e73bcdaa94c4) Came with a really good update if you want to make a personal command or defining who can see the comand on the help comand to sync with who can execute the command, **THIS PART ONLY AFFECT WHO CAN SEE THE COMMAND ON HELP, [HERE](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Creating-a-command./_edit#do-the-command-need-a-permission-or-a-mention) you can define who can use.**
+
+On local_storage there's a new json file called command_availables, inside of it you might see something like this:
+
+```JSON
+{
+	"all": [
+		"tictactoe", "tictactoe-match", "tictactoe-profile",
+		"help", "avatar", "bot-invite", "embed", "ping", "ram",
+		"render", "serverinfo", "stoptyping", "userinfo" 
+	],
+	"p.MANAGE_GUILD": ["set-language"],
+	"owner": ["eval"]
+}
+```
+
+Looking at first it might be obvius that ``all`` means the commands that everyone can see, ``owner`` means the commands that only the bot owner can see, now...what the f#@$ does ``p.MANAGE_GUILD`` means?
+
+Well, the new system gives you some really cool powers, you have a lot of prefixes to use on the keys.
+
+### Prefixes
+
+* p. - **Need permission**
+* a. - **Specific Author**
+* c. - **Specific Channel**
+* g. - **Specific Guild**
+* r. - **Specific Role**
+
+### Example:
+
+```JSON
+{
+	"all": [
+		"tictactoe", "tictactoe-match", "tictactoe-profile",
+		"help", "avatar", "bot-invite", "embed", "ping", "ram",
+		"render", "serverinfo", "stoptyping", "userinfo" 
+	],
+	"p.MANAGE_GUILD": ["set-language"],
+        "c.298518634765221890": ["move"],
+        "a.265572319609487364": ["eval"],
+        "g.298518634765221890": ["lewd"],
+        "r.430169839181758474": ["spotlightban"],
+        "r.LookYouCanAlsoPutByRoleName,ThisISNOTCaseSensivite": ["lucky"],
+	"owner": ["eval"]
+}
+```
+
+It's like a command ``prefix``.ID(or name for r.), the magic names fow now are ``all`` and and ``owner``.
+
+### FAQ
+
+Zerinho6 Bot does not check if the command exist or not it'll show **exactly** what you put here.
+
+Yes, you can repeat the same command on infinite values, but remember, the value must **ALWAYS** be a Array.
+
+"What does it check first?"
+
+Uh.._you can see [here](https://github.com/zerinho6bot/Zerinho6-Bot/blob/master/Utils/commandUtils.js#L123) but_ it won't show if there's one condition returning false, like, let's say that we have this
+
+```JSON
+        "c.298518634765221890": ["eval"],
+        "a.265572319609487364": ["eval"],
+        "g.298518634765221890": ["eval"],
+```
+
+If the user is on the right channel and the right server but isn't the one that is able to use the command it won't execute.
+
+There's a order to show what's missing but that won't exactly effect anything.
