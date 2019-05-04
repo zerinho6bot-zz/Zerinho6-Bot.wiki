@@ -1,16 +1,47 @@
 # Go straight or make curves?
 
-That's was of things that was always echoing on my mind while making the new look of message.js, in all past version of Zerinho6 Bot, everything was been made on "a straight path", all of the checks were made on message.js. In return, the ``run`` function had almost **20 of complexity** in codacy with also a bad code, that wasn't any good...
+Zerinho6 Bot like his friend [Switchblade](https://github.com/SwitchbladeBot/switchblade) do a really long path to make sure that everything is okay to reach the command but this can be hard to follow while trying to use it for the first time, so here I'll try to explain everything I can about where how and why things happens...**line by Line.**
 
-That's why the new message.js uses functions all over the place, it's much more efficient and easy to debug, now let's see it.
+## Requiring...a folder?
+
+We are going to start on the ``message.js`` since there's really nothing important on bot.js.
 
 ```JavaScript
-	if (message.channel.type === "dm" || message.author.bot || !message.channel.permissionsFor(this.user.id).has("SEND_MESSAGES") || !message.content.startsWith(process.env.PREFIX)) {
+const { COMMAND_UTILS, LANGUAGE_UTILS, MESSAGE_UTILS } = require("./Utils"),
+COMMANDS = COMMAND_UTILS.getCommandList();
+```
+If you don't know what's happening here, it's okay, not everyone uses [object destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment#Object_destructuring), click on object destructuring then come back.
+
+All done? Time to explain, obviusly we are exporting the follow variables: COMMAND_UTILS, LANGUAGE_UTILS and MESSAGE_UTILS...but from where you might ask? Well, that was a really big question that I had while looking at [Switchblade](https://github.com/SwitchbladeBot/switchblade) code, "How are you requiring a folder?".
+
+What's hapenning is that when you "require a folder" like that, it'll, **by default**, search for a index.js on to the "required" folder, you can see that I'm getting the values from the index.js inside of Utils folder just by opening it and seeing that it have the exact variables that i need:
+
+```JavaScript
+module.exports = {
+	COMMAND_UTILS: require("./commandUtils.js"),
+	LANGUAGE_UTILS: require("./languageUtils.js"),
+	MESSAGE_UTILS: require("./messageUtils.js"),
+	STORAGE_UTILS: require("./storageUtils.js"),
+	USER_UTILS: require("./userUtils.js")
+};
+```
+Now we know what the first and second line of message.js is doing!
+
+1. Getting the variables COMMAND_UTILS, LANGUAGE_UTILS and MESSAGE_UTILS from Utils/index.js which value is a require to the respective file.
+
+2. Executing the function ``getCommandList`` from COMMAND_UTILS and putting the value on a constant called COMMANDS.
+
+Now on the next line we create a exports.run which the value is a function that have message as parameter, going for the first line of the function we have this:
+
+```JavaScript
+	if (message.author.bot || !message.content.toLowerCase().startsWith(process.env.PREFIX) || message.channel.type === "dm" || !message.channel.permissionsFor(this.user.id).has("SEND_MESSAGES")) {
 		return;
 	}
 ```
 
-Literally on the first line of the function we do some checks to not run a lot of files and variables without reason, here we check if the message is from a DM channel, if the author of the message is a bot, if our bot doesn't have permission to send message on the channel and if the message starts with the bot prefix.
+What this does is that it checks if the message.author is a bot, if the message doesn't start the bot prefix, if the channel type is a DM or if the bot doesn't have permission to send messages to the channel.
+
+If any of those conditions happens to be true, the bot will cancel and do nothing related to that message.
 
 ```JavaScript
 	const args = message.content.split(" "),
@@ -24,42 +55,65 @@ Literally on the first line of the function we do some checks to not run a lot o
 		return;
 	}
 ```
-Pretty self-explanatory, a message like this, for example: "ze.abc ag", "abc" world be the command name, ``COMMANDS`` is a array with every command created on commands folder(with ss a reason of why requires.js exist that I'll explain), we check if the command name is equal to any element on the array, if not, cancel everything.
+
+Here we have the famous variable that almost every bot dev uses, ``args`` and commandName, first we check "if there's a commandName on the message", like: "prefixcommandName", we cut the prefix by the prefix length and check if there's a commandName after that, now we finally use the COMMANDS constant to check if the commandName is equal to any.
 
 ```JavaScript
 	const { guildLanguage } = require("./local_storage"),
-	setUpT = new LANGUAGE_UTILS.SetUpT(),
-	setT = setUpT.setT(guildLanguage[message.guild.id] ? guildLanguage[message.guild.id].language : process.env.LANGUAGE),
-	t = setUpT.t,
-	permissionStr = COMMAND_UTILS.checkCommandPermissions(message, commandName, t.bind(setUpT)),
-	userCD = MESSAGE_UTILS.applyCooldown(message.author.id);
+	SetUpT = new LANGUAGE_UTILS.SetUpT(),
+	setT = SetUpT.setT(guildLanguage[message.guild.id] ? guildLanguage[message.guild.id].language : process.env.LANGUAGE),
+	T = SetUpT.t,
+	PermissionStr = COMMAND_UTILS.checkCommandPermissions(message, commandName, T.bind(SetUpT)),
+	UserCD = MESSAGE_UTILS.applyCooldown(message.author.id),
+	zEmbed = MESSAGE_UTILS.zerinhoEmbed(message.member),
+	zSend = MESSAGE_UTILS.zerinhoConfigSend(message, T.bind(SetUpT));
 ```
 
-Now things start to get informations all over the place, ``guildLanguage`` is exported from index.js on local_storage folder with is a file with every guild using a different language, ``setUpT`` is a class from _languageUtils_ with lots of function to set the right language and return the translated string.
+Oh.., that's big, well, we start creating a constant exports guildLanguage from local_storage/index.js which's a JSON file that stores personal guild languages, we create a SetUpT constant which value is a class from Utils/language_utils.js also called SetUpT, another constant called setT which uses a function from SetUpT called setT which will set the language that the bot will use for the command after that we create a T constant which value is a anotehr function from SetUpT called t.
 
-We define the language that'll be used for the command on ``setT``, we check if the guild have a different language, if not we use the default language, on ``t`` we get the function that will return our strings-by-path, then we check the permissions of the command on ``commandUtils`` and finally set the user cooldown ``from messageUtils`` because there's always a 32903IQ guy doing funny things.
+Now finally getting out of language things, we create a constant called PermissionsStr that's executing a function from COMMAND_UTILS called ``checkCommandPermissions`` which you check the requirements for that command to work, [there's a wiki page for that](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Creating-a-command.#do-the-command-need-a-permission-or-a-mention).
+
+We create a constant called UserCD which executes the function ``applyCooldown`` from MESSAGE_UTILS that will check if the user in com Cooldown, if not it'll apply.
+
+And finally we create zEmbed and zSend that are ``special z functions`` that helps a lot for the creation of commands, ``zEmbed`` is a embed with default values already defined, ``zSend`` is the same as message.js but it start typing before sending the message and stop after that.
+
+That was a lot wasn't it? But almost everything is self-explanatory, like, we the function that return the command list is literally called ``getCommandList`` and it's on COMMMAND_UTILS, it's nothing random like ``GCL_JE``, I always try my best to create a name that already explains a lot about what the function does.
 
 ```JavaScript
-	if (userCD > 0) {
-		if (userCD === 4) {
-			message.reply(`${t("utils:cooldownWarning")} ${process.env.COOLDOWN/1000} ${t("utils:seconds")}`);
+if (UserCD > 0) {
+		if (UserCD === 4) {
+			zSend(`${SetUpT.t("utils:cooldownWarning")} ${process.env.COOLDOWN/1000} ${SetUpT.t("utils:seconds")}`);
 		}
 		return;
 	}
 ```
 
-To give more context, userCD will return 0 if there's no CD applied, if the user is on CD it'll return 4, meaning that it should warn the user to wait, after warning the bot will apply a different CD to the user, the warning CD, if the user tries to use the command again, userCD will return 3 making it do a return to nothing.
+UserCD returns a number related to the user CD(If you don't know what I'm trying to say with "CD", it means cooldown), 0 being that it doesn't have a CD and it's good to go, 4 being that it's on CD, the command won't be execute and it'll warn the user and 3 being that it's on CD, it was warned but still trying to use the command, it that case the bot will do nothing and cancel the command.
 
 ```JavaScript
-	if (!permissionStr.length > 0) {
-		COMMAND_UTILS.getCommandRequirer(commandName).run(this, message, args.slice(1), t.bind(setUpT));
-	} else {
-		message.reply(permissionStr);
+	if (!message.channel.permissionsFor(this.user.id).has("EMBED_LINKS")) {
+		zSend("utils:needEmbedLinks", true);
+		return;
 	}
 ```
 
-permissionStr is way more easy to understand, it'll return a empty string if everything is ok or any permission is needed else it'll return a string saying that the user need to do something more(related to the missing permission).
+I guess literaly 99% of the Zerinho6 Bot commands uses embed so we ask for EMBED_LINKS permission if we don't have already.
 
-After that it'll get the requirer to the command giving the command name as argument and execute the ``exports.run`` function inside of it.
+```JavaScript
+	if (!PermissionStr.length > 0) {
+		COMMAND_UTILS.getCommandRequirer(commandName).run({
+			bot: this,
+			message,
+			args: args.slice(1),
+			t: T.bind(SetUpT),
+			zSend,
+			zEmbed
+		});
+	} else {
+		zSend(PermissionStr);
+	}
+```
 
-And that's how it works!
+Finally, PermissionStr returns a string if there's some requirement of the command that wasn't followed, it'll return a empty string if everything is fine, if everything is fine, it'll execute the function ``getCommandRequirer`` from COMMAND_UTILS which will search for the variable of the command by the commandName on requires.js and execute the exports run of it, giving as argument: bot, message, args, t, zSend and zEmbed, if there's something wrong, it'll reply with a message saying what requirement still need to be follow.
+
+And that's how Zerinho6 Bot works, basically, I mean, there's a lot of Wiki Pages for you to read yet, good luck.
