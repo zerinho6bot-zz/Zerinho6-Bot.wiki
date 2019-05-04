@@ -33,6 +33,8 @@ Now we know what the first and second line of message.js is doing!
 
 Now on the next line we create a exports.run which the value is a function that have message as parameter, going for the first line of the function we have this:
 
+## Checking if we want that message.
+
 ```JavaScript
 	if (message.author.bot || !message.content.toLowerCase().startsWith(process.env.PREFIX) || message.channel.type === "dm" || !message.channel.permissionsFor(this.user.id).has("SEND_MESSAGES")) {
 		return;
@@ -58,6 +60,7 @@ If any of those conditions happens to be true, the bot will cancel and do nothin
 
 Here we have the famous variable that almost every bot dev uses, ``args`` and commandName, first we check "if there's a commandName on the message", like: "prefixcommandName", we cut the prefix by the prefix length and check if there's a commandName after that, now we finally use the COMMANDS constant to check if the commandName is equal to any.
 
+## Configuring everything.
 ```JavaScript
 	const { guildLanguage } = require("./local_storage"),
 	SetUpT = new LANGUAGE_UTILS.SetUpT(),
@@ -79,6 +82,8 @@ And finally we create zEmbed and zSend that are ``special z functions`` that hel
 
 That was a lot wasn't it? But almost everything is self-explanatory, like, we the function that return the command list is literally called ``getCommandList`` and it's on COMMMAND_UTILS, it's nothing random like ``GCL_JE``, I always try my best to create a name that already explains a lot about what the function does.
 
+## Is User on CD?
+
 ```JavaScript
 if (UserCD > 0) {
 		if (UserCD === 4) {
@@ -90,6 +95,8 @@ if (UserCD > 0) {
 
 UserCD returns a number related to the user CD(If you don't know what I'm trying to say with "CD", it means cooldown), 0 being that it doesn't have a CD and it's good to go, 4 being that it's on CD, the command won't be execute and it'll warn the user and 3 being that it's on CD, it was warned but still trying to use the command, it that case the bot will do nothing and cancel the command.
 
+## Give me embed permission! Pls!
+
 ```JavaScript
 	if (!message.channel.permissionsFor(this.user.id).has("EMBED_LINKS")) {
 		zSend("utils:needEmbedLinks", true);
@@ -98,6 +105,8 @@ UserCD returns a number related to the user CD(If you don't know what I'm trying
 ```
 
 I guess literaly 99% of the Zerinho6 Bot commands uses embed so we ask for EMBED_LINKS permission if we don't have already.
+
+## Let's launch the command! Or ask for more..
 
 ```JavaScript
 	if (!PermissionStr.length > 0) {
