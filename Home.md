@@ -6,6 +6,12 @@ If you still have any problems after reading some section, you can contact me on
 #3384) or via e-mail.
 
 * [How does it work?](https://github.com/zerinho6/Zerinho6-Beta/wiki/How-does-it-work%3F)
+  * [Requiring...a folder?](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F#requiringa-folder)
+  * [Checking if we want that message.](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F/_edit#checking-if-we-want-that-message)
+  * [Configuring everything.](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F/_edit#configuring-everything)
+  * [Is User on CD?](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F/_edit#is-user-on-cd)
+  * [Give me embed permission! Pls!](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F/_edit#give-me-embed-permission-pls)
+  * [Let's launch the command! Or ask for more..](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F/_edit#lets-launch-the-command-or-ask-for-more)
 * [Creating a command.](https://github.com/zerinho6/Zerinho6-Beta/wiki/Creating-a-command.)
   * [Create a js file on commands folder](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Creating-a-command.#create-a-js-file-on-commands-folder)
   * [Put the name of the command as a key on requires.js](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Creating-a-command.#put-the-name-of-the-command-as-a-key-on-requiresjs)
