@@ -177,17 +177,3 @@ It's like a command ``prefix``.ID(or name for r.), the magic names fow now are `
 Zerinho6 Bot does not check if the command exist or not it'll show **exactly** what you put here.
 
 Yes, you can repeat the same command on infinite values, but remember, the value must **ALWAYS** be a Array.
-
-"What does it check first?"
-
-Uh.._you can see [here](https://github.com/zerinho6bot/Zerinho6-Bot/blob/master/Utils/commandUtils.js#L123) but_ it won't show if there's one condition returning false, like, let's say that we have this
-
-```JSON
-        "c.298518634765221890": ["eval"],
-        "a.265572319609487364": ["eval"],
-        "g.298518634765221890": ["eval"],
-```
-
-If the user is on the right channel and the right server but isn't the one that is able to use the command it won't execute.
-
-There's a order to show what's missing but that won't exactly effect anything.
