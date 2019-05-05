@@ -170,7 +170,7 @@ Well, the new system gives you some really cool powers, you have a lot of prefix
 }
 ```
 
-It's like a command ``prefix``.ID(or name for r.), the magic names fow now are ``all`` and and ``owner``.
+It's like a command ``prefix``.ID(or name for r.), the magic names for now are ``all`` and and ``owner``.
 
 ### FAQ
 
