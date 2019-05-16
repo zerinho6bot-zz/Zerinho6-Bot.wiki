@@ -6,8 +6,9 @@ If you still have any problems after reading some section, you can contact me on
 #3384) or via e-mail.
 
 * [How does it work?](https://github.com/zerinho6/Zerinho6-Beta/wiki/How-does-it-work%3F)
+  * [No, we don't want 300 cached message per channel](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F#no-we-dont-want-300-cached-message-per-channel)
+  * [We only work when needed](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F#we-only-work-when-needed)
   * [Requiring...a folder?](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F#requiringa-folder)
-  * [Checking if we want that message.](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F#checking-if-we-want-that-message)
   * [Configuring everything.](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F#configuring-everything)
   * [Is User on CD?](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F#is-user-on-cd)
   * [Give me embed permission! Pls!](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/How-does-it-work%3F#give-me-embed-permission-pls)
