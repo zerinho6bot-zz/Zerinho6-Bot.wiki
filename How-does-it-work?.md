@@ -1,10 +1,18 @@
 # Go straight or make curves?
 
-Zerinho6 Bot like his friend [Switchblade](https://github.com/SwitchbladeBot/switchblade) do a really long path to make sure that everything is okay to reach the command but this can be hard to follow while trying to use it for the first time, so here I'll try to explain everything I can about where how and why things happens...**line by Line.**
+Zerinho6 Bot like his friend [Switchblade](https://github.com/SwitchbladeBot/switchblade) do a really long path to make sure that everything is okay to reach the command but this can be hard to follow while trying to use it for the first time, so here I'll try to explain everything I can about where how and why things happens, I'm not going to explain line by line but important parts that define the work of Zerinho6 Bot.
+
+
+## No, we don't want 300 cached message per channel
+Starting on ``bot.js``, we give actually give some options for the Client.
+
+```JavaScript
+const Bot = new Discord.Client({ messageCacheMaxSize: 30, messageCacheLifeTime: 300, messageSweepInterval: 350});
+```
+
+That's actually defined for a bot with's on 25-35 guilds so we don't have a massive usage of RAM, 30 message per channel is better than 300, we don't need that much, not me. That's also the configuration that the main instance of Zerinho6 Bot uses.
 
 ## We only work when needed
-
-Starting on ``bot.js``, we have our basic lines, first we start the ``dotenv`` module so we can acess the ``.env`` file, loads discord.js..etc, the only thing that matters here is on the message event.
 
 ```JavaScript
 Bot.on("message", (message) => {
@@ -25,7 +33,7 @@ We are going to start on the ``message.js`` since there's really nothing importa
 ```JavaScript
 const { COMMAND_UTILS, LANGUAGE_UTILS, MESSAGE_UTILS } = require("./Utils");
 const { guildLanguage } = require("./local_storage");
-const SetUpT = new LANGUAGE_UTILS.SetUpT();
+const TranslationClass = new LANGUAGE_UTILS.InitTranslationClass();
 const COMMANDS = COMMAND_UTILS.getCommandList();
 ```
 If you don't know what's happening here, it's okay, not everyone uses [object destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment#Object_destructuring), click on object destructuring then come back.
@@ -43,57 +51,44 @@ module.exports = {
 	USER_UTILS: require("./userUtils.js")
 };
 ```
-Now we know what's happening on those lines with {}, after that we start the class SetUpT from LANGUAGE_UTILS and get the command list.
+Now we know what's happening on those lines with {}, after that we start the class InitTranslationClass from LANGUAGE_UTILS and get the command list.
 
 Now going inside the function..
 
-## Checking if we want that message.
-
-```JavaScript
-	const args = message.content.split(" ");
-	const commandName = args[0].slice(process.env.PREFIX.length);
-
-	if (!COMMANDS.includes(commandName)) {
-		return;
-	}
-```
-
-Just a basic check if the command name("ze.thisIsCommandName") is equal to any command that we have on our command List.
-
 ## Configuring everything.
 ```JavaScript
-	const setT = SetUpT.setT(guildLanguage[message.guild.id] ? guildLanguage[message.guild.id].language : process.env.LANGUAGE);
-	const T = SetUpT.t.bind(SetUpT);
-	const UserCD = MESSAGE_UTILS.applyCooldown(message.author.id);
-	const zSend = MESSAGE_UTILS.zerinhoConfigSend(message, T);
+	const LanguageForTranslation = TranslationClass.DefineLanguageForTranslation(guildLanguage[message.guild.id] ? guildLanguage[message.guild.id].language : process.env.LANGUAGE);
+	const Translate = TranslationClass.Translate.bind(TranslationClass);
+	const UserCooldown = MESSAGE_UTILS.applyCooldown(message.author.id);
+	const FastSend = MESSAGE_UTILS.zerinhoConfigSend(message.channel, Translate);
 ```
 
-``setT`` is a function that changes the language that the bot'll get string from for the command, if the guild doesn't have a defined language, it'll get the default defined on the .env file.
+We define the language that the bot will use for the Translate function based if the guild have a defined personal language or not, if it doesn't have, it'll get the ``LANGUAGE`` value from the ``.env`` file.
 
-``T`` Is literaly the translate function that will help you to get the strings from the language files. 
+``Translate`` Is literaly the translate function that will help you to get the strings from the language files, you can see how to use it [here](https://github.com/zerinho6bot/Zerinho6-Bot/wiki/Getting-translated-string.).
 
-We create a constant called UserCD which executes the function ``applyCooldown`` from MESSAGE_UTILS that will check if the user in com Cooldown, if not it'll apply.
+We create ``UserCooldown`` which checks if the user is on cooldown, we'll explain how it works and what we do with that const later.
 
-And finally we create zSend that are part of ``special z functions`` that helps a lot for the creation of commands, this function acts like message.channel.send, but it'll start typing, send the message and then stop typing, this function have a second param that by default is false, when you set it to true, it'll understand that you want the first param to be the argument for the T function, so you won't need to put a T function inside a zSend.
+And finally we create FastSend that are part of ``special z functions`` that helps a lot for the creation of commands(It's part of the "special z functions" because we pass as zSend for the command files), this function acts like message.channel.send, but it'll start typing, send the message and then stop typing, this function have a second param that by default is false, when you set it to true, it'll understand that you want the first param to be the argument for the Translate function, so you won't need to put a Translate function inside a FastSend.
 
 ## Is User on CD?
 
 ```JavaScript
-	if (UserCD > 0) {
-		if (UserCD === 4) {
-			zSend(`${T("utils:cooldownWarning")} ${process.env.COOLDOWN/1000} ${T("utils:seconds")}`);
+	if (UserCooldown > 0) {
+		if (UserCooldown === 4) {
+			FastSend(`${Translate("utils:cooldownWarning")} ${process.env.COOLDOWN/1000} ${Translate("utils:seconds")}`);
 		}
 		return;
 	}
 ```
 
-UserCD returns a number related to the user CD(If you don't know what I'm trying to say with "CD", it means cooldown), 0 being that it doesn't have a CD and it's good to go, 4 being that it's on CD, the command won't be execute and it'll warn the user and 3 being that it's on CD, it was warned but still trying to use the command, it that case the bot will do nothing and cancel the command.
+UserCooldown returns a number related to the user Cooldown, 0 being that it doesn't have a Cooldown and it's good to go, 4 being that it's on Cooldown, the command won't be executed and it'll warn the user, and 3 being that it's on Cooldown, it was warned but still trying to use the command, it that case the bot will do nothing and cancel the command.
 
 ## Give me embed permission! Pls!
 
 ```JavaScript
-	if (!message.channel.permissionsFor(this.user.id).has("EMBED_LINKS")) {
-		zSend("utils:needEmbedLinks", true);
+	if (!message.channel.permissionsFor(bot.user.id).has("EMBED_LINKS")) {
+		FastSend("utils:needEmbedLinks", true);
 		return;
 	}
 ```
@@ -103,25 +98,25 @@ I guess literaly 99% of the Zerinho6 Bot commands uses embed so we ask for EMBED
 ## Let's launch the command! Or ask for more..
 
 ```JavaScript
-	const PermissionStr = COMMAND_UTILS.checkCommandPermissions(message, commandName, T);
-	if (PermissionStr === "") {
-		const zEmbed = MESSAGE_UTILS.zerinhoEmbed(message.member);
-		console.log(`Executing command: ${commandName}, by user ${message.author.username} on guild ${message.guild.name}, RAM: ${Math.round(process.memoryUsage().rss / 1024 / 1024)}`)
-		COMMAND_UTILS.getCommandRequirer(commandName).run({
+	const checkMissingPermission = COMMAND_UTILS.checkCommandPermissions(message, CommandName, Translate);
+	if (checkMissingPermission === "") {
+		const FastEmbed = MESSAGE_UTILS.zerinhoEmbed(message.member);
+		console.log(`Executing command: ${CommandName}, by user ${message.author.username} on guild ${message.guild.name}, RAM: ${Math.round(process.memoryUsage().rss / 1024 / 1024)}`)
+		COMMAND_UTILS.getCommandRequirer(CommandName).run({
 			bot: bot,
 			message,
-			args: args.slice(1),
-			t: T,
-			zSend,
-			zEmbed
+			args: Args.slice(1),
+			t: Translate,
+			zSend: FastSend,
+			zEmbed: FastEmbed
 		});
 	} else {
-		zSend(PermissionStr);
+		FastSend(checkMissingPermission);
 	}
 ```
 
-Finally, PermissionStr returns a string with something if there's some requirement of the command that wasn't followed, it'll return a empty string if everything is fine, if everything is fine, it'll execute the function ``getCommandRequirer`` from COMMAND_UTILS which will search for the variable of the command by the commandName on requires.js and execute the exports run of it, giving as argument: bot, message, args, t, zSend and zEmbed, if there's something wrong, it'll reply with a message saying what requirement still need to be follow.
+Finally, checkCommandPermissions returns a string with something if there's some requirement of the command that wasn't followed, it'll return a empty string if everything is fine, if everything is fine, it'll execute the function ``getCommandRequirer`` from COMMAND_UTILS which will search for the variable of the command by the commandName on requires.js and execute the exports.run of it, giving as argument: bot, message, args, t, zSend and zEmbed, if there's something wrong, it'll reply with a message saying what requirement still need to be follow.
 
-``zEmbed`` is literally a embed with default values already defined.
+``zEmbed`` or ``FastEmbed`` is literally a embed with default values already defined.
 
 And that's how Zerinho6 Bot works, basically, I mean, there's a lot of Wiki Pages for you to read yet, good luck.
