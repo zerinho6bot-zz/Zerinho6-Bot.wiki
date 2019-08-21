@@ -50,6 +50,10 @@ Use example:
 	}
 ```
 
+### After [80cdd12](https://github.com/zerinho6bot/Zerinho6-Bot/commit/80cdd12c6b80fe1fa6ecd228a418ad3314e1b26c) users will be able to see those required permissions, example:
+
+![](https://cdn.discordapp.com/attachments/591080362910679060/613534122333306955/unknown.png)
+
 ## Given parameters from run function
 
 For now you have those parameters: ``({bot, message, args, t, zSend, zEmbed})``
@@ -60,10 +64,11 @@ For now you have those parameters: ``({bot, message, args, t, zSend, zEmbed})``
 * t being the function to get the translated string, you can learn how to use it [here](https://github.com/zerinho6/Zerinho6-Beta/wiki/Getting-translated-string.).
 * zSend being a function that starts typing on the channel, sends the message and stop typing, **it doesn't return the message, it's a void function.**
 * zEmbed being a already defined with default values embed.
+* zSendAsync being a version of zSend that returns a Promise that's expected to be a message.
 
 ## Creating a help to your command
 
-You have done everything, created your command, configured the necessary permissions but there's one thing left, putting it on help command, now, to do this it's quite simple, let's go to locales, inside each locale there's the translated string to help like every other command but help have actually a key for every command, example:
+You have done everything, created your command, configured the necessary permissions but there's one thing left, putting it on help command, now, to do this it's quite simple, let's go to src/locales, inside each locale there's the translated string to help like every other command but help have actually a key for every command, example:
 
 ```JavaScript
 		"avatar": {
