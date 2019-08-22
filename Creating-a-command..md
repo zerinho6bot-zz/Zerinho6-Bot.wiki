@@ -4,7 +4,7 @@ You've to do a bit more to create a command on Zerinho6 Bot.
 
 Inside of it should be a ``exports.run`` function, that function will be executed when the command is called.
 
-## Put the name of the command as a key on requires.js
+## Put the name of the command as a key on src/requires.js
 
 Example:
 
@@ -27,7 +27,7 @@ module.exports = {
 
 ## Do the command need a permission? Or a Mention?
 
-On ``command_needs.json`` inside ``local_storage`` folder you can create a new key with the name of the command, then inside it put a key with the name of "options" and inside of it you can put the follow options:
+On ``command_needs.json`` inside ``src/local_storage`` folder you can create a new key with the name of the command, then inside it put a key with the name of "options" and inside of it you can put the follow options:
 
 * userNeed: "permission" 
 * needMention: boolean or number
@@ -56,7 +56,7 @@ Use example:
 
 ## Given parameters from run function
 
-For now you have those parameters: ``({bot, message, args, t, zSend, zEmbed})``
+For now you have those parameters: ``({bot, message, args, t, zSend, zEmbed, zSendAsync})``
 
 * bot being the client instance
 * message being the message object
@@ -137,14 +137,22 @@ On local_storage there's a new json file called command_availables, inside of it
 	"all": [
 		"tictactoe", "tictactoe-match", "tictactoe-profile",
 		"help", "avatar", "bot-invite", "embed", "ping", "ram",
-		"render", "serverinfo", "stoptyping", "userinfo" 
+		"render", "serverinfo", "stoptyping", "userinfo", "info", 
+		"rpg", "serverstats"
+	],
+	"every": [
+		"tictactoe", "tictactoe-match", "tictactoe-profile",
+		"help", "avatar", "bot-invite", "embed", "ping", "ram",
+		"render", "serverinfo", "stoptyping", "userinfo", "info", 
+		"rpg", "**serverstats**", "_set-language_", "_move_", "_eval_"
 	],
 	"p.MANAGE_GUILD": ["set-language"],
+	"p.MANAGE_MESSAGES": ["move"],
 	"owner": ["eval"]
 }
 ```
 
-Looking at first it might be obvius that ``all`` means the commands that everyone can see, ``owner`` means the commands that only the bot owner can see, now...what the f#@$ does ``p.MANAGE_GUILD`` means?
+Looking at first it might be obvius that ``all`` means the commands that everyone can see, ``every`` means literally EVERY command; Please put your new command on this array; Put it on _italic_ if they will always need a special permission or as **bold** if they will only need a permission sometimes, ``owner`` means the commands that only the bot owner can see, now...what the f#@$ does ``p.MANAGE_GUILD`` means?
 
 Well, the new system gives you some really cool powers, you have a lot of prefixes to use on the keys.
 
@@ -163,7 +171,14 @@ Well, the new system gives you some really cool powers, you have a lot of prefix
 	"all": [
 		"tictactoe", "tictactoe-match", "tictactoe-profile",
 		"help", "avatar", "bot-invite", "embed", "ping", "ram",
-		"render", "serverinfo", "stoptyping", "userinfo" 
+		"render", "serverinfo", "stoptyping", "userinfo", "info", 
+		"rpg", "serverstats"
+	],
+	"every": [
+		"tictactoe", "tictactoe-match", "tictactoe-profile",
+		"help", "avatar", "bot-invite", "embed", "ping", "ram",
+		"render", "serverinfo", "stoptyping", "userinfo", "info", 
+		"rpg", "**serverstats**", "_set-language_", "_move_", "_eval_"
 	],
 	"p.MANAGE_GUILD": ["set-language"],
         "c.298518634765221890": ["move"],
